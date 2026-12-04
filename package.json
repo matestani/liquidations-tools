@@ -1,6 +1,6 @@
 {
   "name": "liquidations-dev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI and MCP server for the liquidations.dev API: crypto liquidation events and minute totals in USD from 10 exchanges, history since 2023",
   "license": "MIT",
   "type": "module",

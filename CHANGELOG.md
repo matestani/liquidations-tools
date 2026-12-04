@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (2026-12-04)
+
+README only, no code changes. The npm page shows the README from the published package, so this release carries
+the two edits made after 0.1.0:
+
+- Development: the test command no longer shows a local API address; `LIQUIDATIONS_API_URL` is described as the
+  way to point the checks at another instance of the API.
+- Limits: the first paragraph now starts with what the free plan allows.
+
 ## 0.1.0 (2026-12-04)
 
 First release.
