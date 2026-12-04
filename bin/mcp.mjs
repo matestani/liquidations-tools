@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * Copyright 2026 liquidations.dev, MIT licence (see LICENSE).
  * liquidations MCP server (Model Context Protocol, stdio, JSON-RPC 2.0).
  * Gives AI assistants read-only tools over the liquidations.dev API: liquidation
  * events, minute totals, coverage and the limits of the key. One file plus

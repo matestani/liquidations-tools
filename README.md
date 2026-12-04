@@ -1,31 +1,64 @@
 # liquidations-dev
 
-CLI and MCP server for the [liquidations.dev](https://liquidations.dev?utm_source=github) API. Crypto liquidation events and minute totals in USD from 10 exchanges, with history since November 2023.
+[![npm](https://img.shields.io/npm/v/liquidations-dev)](https://www.npmjs.com/package/liquidations-dev)
+[![node](https://img.shields.io/node/v/liquidations-dev)](https://www.npmjs.com/package/liquidations-dev)
+[![license](https://img.shields.io/npm/l/liquidations-dev)](LICENSE)
+[![website](https://img.shields.io/badge/website-liquidations.dev-1f6feb)](https://liquidations.dev?utm_source=github)
 
-[Website](https://liquidations.dev?utm_source=github) · [npm](https://www.npmjs.com/package/liquidations-dev) · [REST API](https://liquidations.dev/en/api?utm_source=github) · [Plans](https://liquidations.dev/en/pricing?utm_source=github)
+CLI and MCP server for the [liquidations.dev](https://liquidations.dev?utm_source=github) API. Crypto liquidation
+events and minute totals in USD from 10 exchanges (Binance, Bybit, OKX, Bitget, Gate, Hyperliquid, HTX, Lighter,
+Aster, Bitfinex), with history since November 2023.
 
-One npm package, two binaries, zero dependencies, Node 18 or newer.
+One npm package, two binaries, zero dependencies, Node 18 or newer. Open source, MIT.
+
+## Quick start
 
 ```bash
-export LIQUIDATIONS_API_KEY=liq_…
-npx liquidations-dev recent --symbol BTC --limit 5
+export LIQUIDATIONS_API_KEY=liq_…            # free key: https://liquidations.dev/en/account
+npx liquidations-dev recent --symbol BTC --limit 3
 npx liquidations-dev summary --minutes 60
-npx liquidations-dev mcp   # MCP server over stdio
+npx liquidations-dev coverage
+npx liquidations-dev mcp                      # MCP server over stdio
 ```
 
-## API keys
+What the terminal shows:
 
-Every call needs a key from [liquidations.dev/en/account](https://liquidations.dev/en/account?utm_source=github). The free plan allows 5 requests per minute and the last 24 hours of history. Paid plans raise both limits, see [pricing](https://liquidations.dev/en/pricing?utm_source=github).
+```
+$ liquidations-dev recent --symbol BTC --limit 3
+3 events, newest first, BTC
+window 2026-12-03T15:03:48Z .. 2026-12-04T15:03:48Z, plan free
+
+time (UTC)           exchange    symbol           side   price          qty            usd         note
+2026-12-04T15:03:45Z bitget      BTCUSDT          long   51,342.62      3.36           $172.5K     partial
+2026-12-04T15:03:06Z binance     BTCUSDT          long   51,607.30      0.01           $516        full
+2026-12-04T15:02:57Z hyperliquid BTC-USD          short  51,695.00      0.02           $1,075      full
+
+$ liquidations-dev summary --minutes 30
+Liquidation totals, 30 minutes from 2026-12-04T14:33:48Z to 2026-12-04T15:03:48Z, all exchanges and coins
+events 2,568   long $22.07M   short $4.08M   total $26.15M
+
+minute (UTC)         events  long       short      total
+2026-12-04T15:02:00Z 52      $407.5K    $275.2K    $682.6K
+2026-12-04T15:01:00Z 48      $233.4K    $8,342     $241.8K
+...
+```
+
+Install it globally with `npm i -g liquidations-dev`, or run it through npx as above.
+
+## API key
+
+Every call needs a key from your [account](https://liquidations.dev/en/account?utm_source=github). The free plan
+allows 5 requests per minute and the last 24 hours of history. Paid plans raise both limits up to 1200 requests per
+minute with the full history, see [pricing](https://liquidations.dev/en/pricing?utm_source=github).
 
 ```bash
 export LIQUIDATIONS_API_KEY=liq_…
 ```
 
-`npx liquidations-dev mcp` starts the MCP server over stdio; a global install also provides the shorter `liquidations-mcp` binary.
+`--key liq_…` on the command line overrides the variable. `LIQUIDATIONS_API_URL` or `--url` point the tools at
+another instance (default `https://stream.liquidations.dev`).
 
 ## CLI
-
-Install it globally with `npm i -g liquidations-dev`, or run it through npx.
 
 ```bash
 liquidations-dev recent --symbol BTC --limit 5
@@ -43,23 +76,29 @@ liquidations-dev help
 | `summary` | USD totals per minute for a window, default: the last 60 minutes |
 | `coverage` | History depth, 24h totals per exchange, limits of the plan |
 | `whoami` | Plan and limits of the current key |
+| `mcp` | Starts the MCP server over stdio |
 | `help`, `version` | Usage text and package version |
 
-Options of `recent`: `--symbol BTC` (base coin, `BTC` and `BTCUSDT` both work), `--exchange binance`, `--side long` or `short`, `--min-usd 100000`, `--from` and `--to` (ms epoch, ISO date or relative like `15m`, `2h`, `7d`), `--limit 20` (1 to 1000).
+Options of `recent`: `--symbol BTC` (base coin, `BTC` and `BTCUSDT` both work), `--exchange binance`, `--side long` or
+`short`, `--min-usd 100000`, `--from` and `--to` (ms epoch, ISO date or relative like `15m`, `2h`, `7d`),
+`--limit 20` (1 to 1000).
 
-Options of `summary`: `--symbol`, `--exchange`, `--minutes 60` (length of the window), `--from` and `--to` instead of `--minutes`, `--limit 60` (rows to list, newest first; totals cover the whole window).
+Options of `summary`: `--symbol`, `--exchange`, `--minutes 60` (length of the window), `--from` and `--to` instead of
+`--minutes`, `--limit 60` (rows to list, newest first; totals cover the whole window).
 
-Common options: `--key liq_…`, `--url` (default `https://stream.liquidations.dev`), `--json` (print the JSON of the API as is), `-h`.
+Common options: `--key liq_…`, `--url`, `--json` (print the JSON of the API as is), `-h`.
 
-Environment: `LIQUIDATIONS_API_KEY` (the key), `LIQUIDATIONS_API_URL` (base URL, optional).
+Exit codes: 0 ok, 1 wrong command line, 2 API error (the message names the code, for example `rate_limited`),
+3 server unreachable.
 
-Exit codes: 0 ok, 1 wrong command line, 2 API error (the message names the code, for example `rate_limited`), 3 server unreachable.
-
-`summary` fetches the whole window in pages of 1000 minutes and makes one API request per page. The window is capped at 10,000 minutes.
+`summary` fetches the whole window in pages of 1000 minutes and makes one API request per page. The window is
+capped at 10,000 minutes.
 
 ## MCP server
 
-`liquidations-dev mcp` (or `liquidations-mcp` after a global install) speaks the Model Context Protocol over stdio. It exposes four read-only tools and works with any client that supports stdio servers. The key is read from `LIQUIDATIONS_API_KEY`.
+`liquidations-dev mcp` (or `liquidations-mcp` after a global install) speaks the Model Context Protocol over stdio.
+It exposes four read-only tools and works with any client that supports stdio servers: Claude Desktop, Claude Code,
+Cursor, Windsurf and others. The key is read from `LIQUIDATIONS_API_KEY`.
 
 Claude Code:
 
@@ -67,7 +106,8 @@ Claude Code:
 claude mcp add liquidations -e LIQUIDATIONS_API_KEY=liq_… -- npx --yes liquidations-dev mcp
 ```
 
-Claude Desktop, Cursor, Windsurf and other clients with a JSON config: add this block to the config file of your client (`claude_desktop_config.json`, `.cursor/mcp.json`, `.mcp.json`).
+Claude Desktop, Cursor, Windsurf and other clients with a JSON config: add this block to the config file of your
+client (`claude_desktop_config.json`, `.cursor/mcp.json`, `.mcp.json`).
 
 ```json
 {
@@ -88,28 +128,49 @@ Claude Desktop, Cursor, Windsurf and other clients with a JSON config: add this 
 | `get_coverage` | First and last stored event, number of events, 24h totals per exchange, limits of the plan | none |
 | `get_plan` | Plan and limits of the key, links to the account and pricing | none |
 
-Amounts are USD, times are UTC ISO strings, `qty` is in the base coin. A failed call returns text with `isError: true`; a missing key says so in that text.
+Amounts are USD, times are UTC ISO strings, `qty` is in the base coin. A failed call returns text with
+`isError: true`; a missing key says so in that text. The server manifest for the MCP Registry is `server.json`.
 
 ## Limits
 
-Limits follow the plan of the key. Free: 5 requests per minute, last 24 hours. Data: 120 per minute. Stream: 300 per minute. Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are on the [pricing page](https://liquidations.dev/en/pricing?utm_source=github).
+Limits follow the plan of the key. Free: 5 requests per minute, last 24 hours. Data: 120 per minute. Stream: 300
+per minute. Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are
+on the [pricing page](https://liquidations.dev/en/pricing?utm_source=github).
 
-## Repository layout
+## Links
 
-```
-bin/cli.mjs     CLI, installed as liquidations-dev (`liquidations-dev mcp` starts the server)
-bin/mcp.mjs     MCP server, installed as liquidations-mcp
-lib/api.mjs     HTTP client, argument parsing, formatting
-test/smoke.mjs  CLI and MCP checks against a live API
-server.json     Manifest for the MCP Registry
-```
+| | |
+| --- | --- |
+| Website | https://liquidations.dev |
+| REST API and WebSocket docs | https://liquidations.dev/en/api |
+| CLI and MCP page (setup for more clients) | https://liquidations.dev/en/mcp |
+| OpenAPI schema | https://liquidations.dev/openapi.json |
+| Postman collection | https://liquidations.dev/postman/liquidations-dev.postman_collection.json |
+| Data coverage | https://liquidations.dev/en/coverage |
+| Pricing | https://liquidations.dev/en/pricing |
+| Privacy policy | https://liquidations.dev/en/privacy |
+| Terms of service | https://liquidations.dev/en/terms |
 
-Run the checks against a dev instance:
+Bugs and wishes: [GitHub issues](https://github.com/matestani/liquidations-tools/issues). Questions about the data
+or the plan: contact@liquidations.dev.
+
+## Development
+
+No build step, plain ES modules. Run the checks against a live API:
 
 ```bash
 LIQUIDATIONS_API_KEY=liq_… LIQUIDATIONS_API_URL=http://127.0.0.1:9477 npm test
 ```
 
+```
+bin/cli.mjs      CLI, installed as liquidations-dev (`liquidations-dev mcp` starts the server)
+bin/mcp.mjs      MCP server, installed as liquidations-mcp
+lib/api.mjs      HTTP client, argument parsing, formatting
+test/smoke.mjs   CLI and MCP checks against a live API
+server.json      Manifest for the MCP Registry
+```
+
 ## License
 
-MIT
+MIT, Copyright 2026 liquidations.dev. The package is open source; the data itself is covered by the
+[Terms of service](https://liquidations.dev/en/terms?utm_source=github) of the plan it is used with.

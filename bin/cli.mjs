@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * Copyright 2026 liquidations.dev, MIT licence (see LICENSE).
  * liquidations-dev: command line client for the liquidations.dev API.
  * Crypto liquidation events and minute aggregates from 10 exchanges.
  * No dependencies, Node >= 18. Docs: https://liquidations.dev/en/api
@@ -161,8 +162,8 @@ async function cmdRecent(args, cfg, json) {
   const head = `${body.data.length} events, newest first, ${scope(symbol, exchange)}`;
   const win = `window ${iso(w.from)} .. ${iso(w.to)}, plan ${body.meta.plan}`;
   const cols = ["time (UTC)", "exchange", "symbol", "side", "price", "qty", "usd", "note"];
-  const widths = [21, 11, 16, 6, 14, 14, 11];
-  const line = (cells) => cells.map((c, i) => pad(c, widths[i])).join("");
+  const widths = [20, 11, 16, 6, 14, 14, 11];
+  const line = (cells) => cells.map((c, i) => pad(c, widths[i])).join(" ").trimEnd();
   const rows = body.data.map((e) =>
     line([iso(e.ts), e.exchange, e.symbol, e.side, num2(e.price), num2(e.qty), usd(e.vol_usd), e.completeness]),
   );
@@ -186,7 +187,7 @@ async function cmdSummary(args, cfg, json) {
   const sum = `events ${num(totals.cnt)}   long ${usd(totals.long)}   short ${usd(totals.short)}   total ${usd(totals.total)}`;
   const cols = ["minute (UTC)", "events", "long", "short", "total"];
   const widths = [21, 8, 11, 11, 11];
-  const line = (cells) => cells.map((c, i) => pad(c, widths[i])).join("");
+  const line = (cells) => cells.map((c, i) => pad(c, widths[i])).join(" ").trimEnd();
   const list = rows.slice(0, limit).map((r) => line([iso(r.m), num(r.cnt), usd(r.long_usd), usd(r.short_usd), usd(r.vol_usd)]));
   const more = rows.length > limit ? `\n(${rows.length - limit} more minutes, raise --limit up to 1000)` : "";
   return [head, sum, "", line(cols), ...list, more].join("\n");
