@@ -133,9 +133,9 @@ Amounts are USD, times are UTC ISO strings, `qty` is in the base coin. A failed 
 
 ## Limits
 
-Limits follow the plan of the key. Free: 5 requests per minute, last 24 hours. Data: 120 per minute. Stream: 300
-per minute. Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are
-on the [pricing page](https://liquidations.dev/en/pricing?utm_source=github).
+Free allows 5 requests per minute and the last 24 hours. Data: 120 per minute. Stream: 300 per minute.
+Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are on the
+[pricing page](https://liquidations.dev/en/pricing?utm_source=github).
 
 ## Links
 
@@ -156,11 +156,14 @@ or the plan: contact@liquidations.dev.
 
 ## Development
 
-No build step, plain ES modules. Run the checks against a live API:
+No build step, plain ES modules. The checks call the live API with your key and need a few of the free plan's
+requests per minute:
 
 ```bash
-LIQUIDATIONS_API_KEY=liq_… LIQUIDATIONS_API_URL=http://127.0.0.1:9477 npm test
+LIQUIDATIONS_API_KEY=liq_… npm test
 ```
+
+`LIQUIDATIONS_API_URL` points the checks at another instance of the API.
 
 ```
 bin/cli.mjs      CLI, installed as liquidations-dev (`liquidations-dev mcp` starts the server)
