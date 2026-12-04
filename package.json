@@ -1,0 +1,46 @@
+{
+  "name": "liquidations-dev",
+  "version": "0.1.0",
+  "description": "CLI and MCP server for the liquidations.dev API: crypto liquidation events and minute totals from 10 exchanges",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "liquidations-dev": "bin/cli.mjs",
+    "liquidations-mcp": "bin/mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "liquidations",
+    "liquidation",
+    "crypto",
+    "binance",
+    "bybit",
+    "okx",
+    "mcp",
+    "mcp-server",
+    "cli",
+    "trading",
+    "derivatives"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matestani/liquidations-tools.git"
+  },
+  "homepage": "https://liquidations.dev/en/mcp",
+  "bugs": {
+    "url": "https://github.com/matestani/liquidations-tools/issues"
+  },
+  "author": "liquidations.dev",
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  }
+}

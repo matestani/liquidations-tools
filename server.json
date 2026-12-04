@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.matestani/liquidations-dev",
+  "description": "Crypto liquidation events and USD minute totals from 10 exchanges, history since 2023",
+  "repository": {
+    "url": "https://github.com/matestani/liquidations-tools",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://liquidations.dev/en/mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "liquidations-dev",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "environmentVariables": [
+        {
+          "name": "LIQUIDATIONS_API_KEY",
+          "description": "API key from liquidations.dev/en/account",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
