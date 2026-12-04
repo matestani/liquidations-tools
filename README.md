@@ -1,8 +1,8 @@
 # liquidations-dev
 
-CLI and MCP server for the [liquidations.dev](https://liquidations.dev) API. Crypto liquidation events and minute totals in USD from 10 exchanges, with history since November 2023.
+CLI and MCP server for the [liquidations.dev](https://liquidations.dev?utm_source=github) API. Crypto liquidation events and minute totals in USD from 10 exchanges, with history since November 2023.
 
-[Website](https://liquidations.dev) · [npm](https://www.npmjs.com/package/liquidations-dev) · [REST API](https://liquidations.dev/en/api) · [Plans](https://liquidations.dev/en/pricing)
+[Website](https://liquidations.dev?utm_source=github) · [npm](https://www.npmjs.com/package/liquidations-dev) · [REST API](https://liquidations.dev/en/api?utm_source=github) · [Plans](https://liquidations.dev/en/pricing?utm_source=github)
 
 One npm package, two binaries, zero dependencies, Node 18 or newer.
 
@@ -15,7 +15,7 @@ npx liquidations-dev mcp   # MCP server over stdio
 
 ## API keys
 
-Every call needs a key from [liquidations.dev/en/account](https://liquidations.dev/en/account). The free plan allows 5 requests per minute and the last 24 hours of history. Paid plans raise both limits, see [pricing](https://liquidations.dev/en/pricing).
+Every call needs a key from [liquidations.dev/en/account](https://liquidations.dev/en/account?utm_source=github). The free plan allows 5 requests per minute and the last 24 hours of history. Paid plans raise both limits, see [pricing](https://liquidations.dev/en/pricing?utm_source=github).
 
 ```bash
 export LIQUIDATIONS_API_KEY=liq_…
@@ -92,7 +92,7 @@ Amounts are USD, times are UTC ISO strings, `qty` is in the base coin. A failed 
 
 ## Limits
 
-Limits follow the plan of the key. Free: 5 requests per minute, last 24 hours. Data: 120 per minute. Stream: 300 per minute. Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are on the [pricing page](https://liquidations.dev/en/pricing).
+Limits follow the plan of the key. Free: 5 requests per minute, last 24 hours. Data: 120 per minute. Stream: 300 per minute. Business: 1200 per minute. Paid plans include the full history since November 2023. Current prices are on the [pricing page](https://liquidations.dev/en/pricing?utm_source=github).
 
 ## Repository layout
 

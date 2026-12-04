@@ -35,7 +35,7 @@
     "type": "git",
     "url": "git+https://github.com/matestani/liquidations-tools.git"
   },
-  "homepage": "https://liquidations.dev/en/mcp",
+  "homepage": "https://liquidations.dev/en/mcp?utm_source=npm",
   "bugs": {
     "url": "https://github.com/matestani/liquidations-tools/issues"
   },
